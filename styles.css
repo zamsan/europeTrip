@@ -69,22 +69,22 @@ a {
   max-width: 760px;
 }
 
-body:not(:has(#gangneung:target)) .gangneung-view,
-body:has(#gangneung:target) .europe-view {
+body:has(:target):not(:has(:is(#gangneung, #gangneung-schedule):target)) .gangneung-view,
+body:is(:not(:has(:target)), :has(:is(#gangneung, #gangneung-schedule):target)) .europe-view {
   display: none;
 }
 
-body:not(:has(#gangneung:target)) .europe-tab,
-body:has(#gangneung:target) .gangneung-tab {
+body:has(:target):not(:has(:is(#gangneung, #gangneung-schedule):target)) .europe-tab,
+body:is(:not(:has(:target)), :has(:is(#gangneung, #gangneung-schedule):target)) .gangneung-tab {
   background: #fff;
   color: var(--ink);
   font-weight: 700;
 }
 
-body:has(#gangneung:target) .hero {
-  min-height: auto;
-  gap: 32px;
-  background: #124e55;
+body:is(:not(:has(:target)), :has(:is(#gangneung, #gangneung-schedule):target)) .hero {
+  background:
+    linear-gradient(90deg, rgba(14, 25, 41, 0.78), rgba(14, 25, 41, 0.35)),
+    url("assets/anmok-beach.jpg") center/cover #124e55;
 }
 
 #gangneung {

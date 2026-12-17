@@ -2240,7 +2240,9 @@ function wirePhotoRoutePlayback() {
 
 function wireRouteMap() {
   window.addEventListener("hashchange", (event) => {
-    if (new URL(event.oldURL).hash !== "#gangneung" || window.location.hash === "#gangneung") {
+    const oldHash = new URL(event.oldURL).hash;
+    const gangneungHashes = ["", "#gangneung", "#gangneung-schedule"];
+    if (!gangneungHashes.includes(oldHash) || gangneungHashes.includes(window.location.hash)) {
       return;
     }
 

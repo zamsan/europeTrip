@@ -99,7 +99,7 @@ test("zooms out only for city-to-city gaps while following the person marker", (
 
 test("cache-busts the deployed app bundle", () => {
   assert.match(html, /photo-route\.js\?v=4/);
-  assert.match(html, /app\.js\?v=43/);
+  assert.match(html, /app\.js\?v=44/);
 });
 
 test("shows live progress while reading many photos", () => {
