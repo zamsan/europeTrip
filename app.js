@@ -2239,6 +2239,16 @@ function wirePhotoRoutePlayback() {
 }
 
 function wireRouteMap() {
+  window.addEventListener("hashchange", (event) => {
+    if (new URL(event.oldURL).hash !== "#gangneung" || window.location.hash === "#gangneung") {
+      return;
+    }
+
+    window.requestAnimationFrame(() => {
+      renderRouteMap.map?.invalidateSize({ pan: false });
+      if (!photoRouteState.active) renderRouteMap(activeRouteFilter);
+    });
+  });
   if (!routeMapEl) {
     return;
   }

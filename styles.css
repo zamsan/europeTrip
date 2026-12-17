@@ -69,6 +69,28 @@ a {
   max-width: 760px;
 }
 
+body:not(:has(#gangneung:target)) .gangneung-view,
+body:has(#gangneung:target) .europe-view {
+  display: none;
+}
+
+body:not(:has(#gangneung:target)) .europe-tab,
+body:has(#gangneung:target) .gangneung-tab {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+body:has(#gangneung:target) .hero {
+  min-height: auto;
+  gap: 32px;
+  background: #124e55;
+}
+
+#gangneung {
+  scroll-margin-top: 18px;
+}
+
 .eyebrow,
 .label {
   margin: 0 0 8px;
